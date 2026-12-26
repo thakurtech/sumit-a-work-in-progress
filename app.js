@@ -4,7 +4,7 @@ const ratios=[4/3,4/3,1536/691,.75,2/3,.75,1456/1536,691/388,1,691/1050,1536/117
 const walls=[[10,11],[2,3],[6,14],[12,13],[0,1],[7,15],[16,17],[8,5],[18],[9,4]]
 const order=walls.flat()
 const labels=['Through the years','The family album','School days','Friends','Under the lights','The watch collection','Two takes','The suit and tie','Different days','Then and now']
-function photo(n){return '<span data-photo="'+n+'" class="frame '+([3,7,8,9].includes(n)?'':'original')+'" style="--ratio:'+ratios[n]+';--pos:'+(n===0?'65%':'50%')+'"><img alt="'+names[n]+'" src="'+n+([3,8].includes(n)?'.png':'.webp')+'"></span>'}
+function photo(n){return '<span data-photo="'+n+'" class="frame '+([3,7,8,9].includes(n)?'':'original')+'" style="--ratio:'+ratios[n]+';--pos:'+(n===0?'65%':'50%')+'"><img alt="'+names[n]+'" src="'+n+'.webp" loading="lazy" decoding="async"></span>'}
 for(const el of all('[data-fill]'))el.innerHTML=photo(+el.dataset.fill);$('#student').innerHTML=photo(6);$('#family').innerHTML=photo(3);$('#meeting').innerHTML=photo(4)
 let index=0
 function openPic(n){index=order.indexOf(n);$('#big').innerHTML=photo(n);resetGrade();$('#description').textContent=(index+1)+' / 19  ·  '+names[n];if(!$('#viewer').open)$('#viewer').showModal()}
@@ -16,8 +16,8 @@ document.onkeydown=e=>{if($('#viewer').open&&['ArrowLeft','ArrowRight'].includes
 function showLetter(){$('#letter').showModal();$('#letter').scrollTop=0}
 all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.onclick=e=>{if(e.target===d&& !d.matches(':hover'))d.close()}})
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen')}),{threshold:.08})
-all('section').forEach((s,i)=>{let a='<a href="#'+s.id+'" aria-label="'+s.dataset.title+'">';$('nav').insertAdjacentHTML('beforeend',a+'<small>0'+i+'</small>'+s.dataset.title+'</a>');$('#rail').insertAdjacentHTML('beforeend',a+'</a>');obs.observe(s)})
-$('nav').onclick=()=>$('#menu').close()
+all('section').forEach((s,i)=>{let a='<a href="#'+s.id+'" aria-label="'+s.dataset.title+'">';$('#menu nav').insertAdjacentHTML('beforeend',a+'<small>0'+i+'</small>'+s.dataset.title+'</a>');$('#rail').insertAdjacentHTML('beforeend',a+'</a>');obs.observe(s)})
+$('#menu nav').onclick=()=>$('#menu').close()
 function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,10000)
 for(let i=0;i<85;i++){let h=40+Math.sin(i*39)**2*126;$('#blocks').insertAdjacentHTML('beforeend','<rect x="'+i*15+'" y="'+(460-h)+'" width="24" height="'+h+'" fill="'+(i%3?'#263349':'url(#glass)')+'"/>')}
 for(let i=0;i<95;i++)$('#water').insertAdjacentHTML('beforeend','<rect x="'+(i*137%1180)+'" y="'+(466+i*47%130)+'" width="'+(20+i%46)+'" height="2" fill="#ffd792" opacity="'+(i%4*.11)+'"/>')

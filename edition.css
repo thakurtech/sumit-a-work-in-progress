@@ -23,7 +23,7 @@
 #evidence .switches button{border-bottom:1px solid}
 #evidence .switches button:hover{color:#802034}
 #suite{background:linear-gradient(#131c26,#100d10)}
-#space{aspect-ratio:2;position:relative;overflow:hidden;background:url(penthouse.png) center top/100% 201%;margin-top:16px}
+#space{aspect-ratio:2;position:relative;overflow:hidden;background:url(penthouse.webp) center top/100% 201%;margin-top:16px}
 #space.cars{background-position:bottom}
 .door,#light{position:absolute;inset:0;transition:background 1.25s}
 .door{background:repeating-linear-gradient(#231e1c,#3e352e 12px,#171615 13px);animation:garageOpen 1.65s cubic-bezier(.5,0,.2,1) both}

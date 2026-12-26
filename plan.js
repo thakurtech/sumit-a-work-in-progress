@@ -28,8 +28,10 @@ function render(){
  $('#goPlan').textContent=p.focus?'Resume focus ↗':'Today’s plan ↓';$('#goPlan').onclick=p.focus?e=>{e.preventDefault();openFocus()}:null;$('#nowTask').innerHTML='<small>'+esc(g.name)+' &nbsp; / &nbsp; '+esc(t?.due?(t.due===today()?'Today':t.due<today()?'Carried over · '+t.due:t.due):'Next action')+'</small><h3>'+esc(t?.t||'What comes next?')+'</h3><p>'+esc(t?.h||'')+'</p>'+(t?btn(p.focus?'Open session →':'Start focus →','openFocus()','primary')+btn('Mark done ✓','finishStep()')+btn('Edit','editStep(0)'):btn('Plan a step +','editStep(-1)','primary'))
  $('#queue').innerHTML='<small>'+esc(g.title)+'</small><div class=metric>'+(v===undefined?'—':value(g,v))+' <i>/ '+value(g,g.target)+'</i></div><progress max="'+g.target+'" value="'+(v??0)+'"></progress><div>'+(old===undefined?'':('Previously '+value(g,old)+' · '))+btn('Log progress','logValue()')+btn('Edit goal','editGoal()')+'</div><div class=nextList><small>Up next</small>'+btn('+ Add step','editStep(-1)')+'</div>'+g.q.slice(1).map((a,i)=>'<div class=step>'+btn(a.t+(a.due?' · '+a.due:''),'editStep('+(i+1)+')')+btn('Do first ↑','raiseStep('+(i+1)+')')+'</div>').join('')+(p.i===2?btn('Monthly photo +','journal(&quot;Progress photo&quot;)')+btn('Compare photos','comparePhotos()'):'')
  let week=fmt(new Date(Date.now()-6*86400000)),recent=p.done.filter(a=>a.d>=week)
- $('#history').innerHTML='<small>Last 7 days &nbsp; / &nbsp; '+recent.length+' done · '+p.done.filter(a=>a.d===today()).length+' today</small>'+ (p.done.length?'<details><summary>Completed steps · '+p.done.length+'</summary>'+p.done.slice().reverse().map((a,i)=>'<div class=step><span>'+esc(a.d+' · '+p.g[a.i].name+' / '+a.t)+(a.note?'<br><span class=workNote>'+esc(a.note)+'</span>':'')+'</span>'+btn('Undo','undoStep('+(p.done.length-1-i)+')')+'</div>').join('')+'</details>':'')
+ $('#history').innerHTML='<div><small>Last 7 days &nbsp; / &nbsp; '+recent.length+' done · '+p.done.filter(a=>a.d===today()).length+' today</small>'+weekDots()+'</div>'+ (p.done.length?'<details><summary>Completed steps · '+p.done.length+'</summary>'+p.done.slice().reverse().map((a,i)=>'<div class=step><span>'+esc(a.d+' · '+p.g[a.i].name+' / '+a.t)+(a.note?'<br><span class=workNote>'+esc(a.note)+'</span>':'')+'</span>'+btn('Undo','undoStep('+(p.done.length-1-i)+')')+'</div>').join('')+'</details>':'')
+ window.afterPlan?.()
 }
+function weekDots(){return '<div class=week>'+Array.from({length:7},(_,i)=>{let at=new Date(Date.now()-(6-i)*86400000),n=p.done.filter(a=>a.d===fmt(at)).length,day=k=>at.toLocaleDateString('en-IN',{weekday:k,timeZone:'Asia/Kolkata'});return '<span role=img class="'+(n?'hit':'')+'" style="--n:'+Math.min(n,5)+'" aria-label="'+day('long')+', '+n+' done"><i></i>'+day('narrow')+'</span>'}).join('')+'</div>'}
 window.selectGoal=i=>{p.i=i;save()}
 function unlocked(){if(p.focus?.i===p.i){openFocus();return false}return true}
 window.raiseStep=i=>{if(unlocked()){let q=goal().q;q.unshift(q.splice(i,1)[0]);save()}}
@@ -44,7 +46,7 @@ window.logValue=()=>{let g=goal();form('Log progress',field('v','Current total �
 window.dropLog=i=>{goal().log.splice(i,1);save();logValue()}
 let duration=15
 window.openFocus=(minutes=15)=>{duration=minutes;if(p.focus)selectGoal(p.focus.i);if(!goal().q.length)return editStep(-1);focusView();if(!box.open)box.showModal()}
-function focusView(){let f=p.focus;$('#fContent').innerHTML='<small>'+esc(goal().name)+' / Focus</small><h3>'+esc(goal().q[0].t)+'</h3><div id=digits></div>'+(!f?[5,15,25,45].map(m=>btn(m+' min','openFocus('+m+')',m===duration?'selected':'')).join('')+'<br>':'')+'<button id=fStart class=primary onclick="switchClock()"></button>'+btn('Mark done ✓','finishStep()')+(f?btn('End session','endFocus()'):'')+'<label>Work notes · saved with this step<textarea id=workNotes maxlength=4500 placeholder="What did I work on? What changed?"></textarea></label>'
+function focusView(){let f=p.focus;$('#fContent').innerHTML='<small>'+esc(goal().name)+' / Focus</small><h3>'+esc(goal().q[0].t)+'</h3><div class=ring><svg viewBox="0 0 200 200" aria-hidden=true><circle r=92 cx=100 cy=100 /><circle id=ringFill pathLength=1 r=92 cx=100 cy=100 /></svg><div id=digits></div></div>'+(!f?[5,15,25,45].map(m=>btn(m+' min','openFocus('+m+')',m===duration?'selected':'')).join('')+'<br>':'')+'<button id=fStart class=primary onclick="switchClock()"></button>'+btn('Mark done ✓','finishStep()')+(f?btn('End session','endFocus()'):'')+'<label>Work notes · saved with this step<textarea id=workNotes maxlength=4500 placeholder="What did I work on? What changed?"></textarea></label>'
 let t=goal().q[0],notes=$('#workNotes')
 notes.value=t.note||''
 if(t.t===starters[0][4])notes.placeholder='What I noticed…\nFeedback I gave…\nWhat changed…'
@@ -57,7 +59,7 @@ function tick(){
  let f=p.focus,r=f?remain(f):duration*60,str=[Math.floor(r/60),r%60].map(v=>String(v).padStart(2,'0')).join(':')
  if(f?.end&&!r){f.left=f.end=0;save()}
  $('#miniClock').hidden=!f;$('#miniClock').textContent=r?(f?.end?'Focus ':'Paused ')+str:'Review task →'
- if($('#digits')){$('#digits').textContent=r?str:'Time’s up';$('#fStart').textContent=!f?'Start timer':!r?'Go again':f.end?'Pause':'Resume'}
+ if($('#digits')){$('#ringFill').style.strokeDashoffset=1-r/((f?f.min:duration)*60);$('#digits').textContent=r?str:'Time’s up';$('#fStart').textContent=!f?'Start timer':!r?'Go again':f.end?'Pause':'Resume'}
 }
 render();tick();setInterval(tick,500)
 window.stUI={save,task,show,btn,esc,form,goal,sheet}
