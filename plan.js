@@ -45,6 +45,7 @@ window.editGoal=()=>{let g=goal();form('Edit goal',field('title','Goal',g.title)
 window.logValue=()=>{let g=goal();form('Log progress',field('v','Current total · '+esc(g.unit),'','number','min=0 step=.01 required')+g.log.slice().reverse().map((l,i)=>'<div class=step>'+esc(l.d)+' · '+value(g,l.v)+btn('Delete','dropLog('+(g.log.length-1-i)+')')+'</div>').join(''),o=>g.log.push({d:today(),v:+o.v}))}
 window.dropLog=i=>{goal().log.splice(i,1);save();logValue()}
 let duration=15
+const pageTitle=document.title
 window.openFocus=(minutes=15)=>{duration=minutes;if(p.focus)selectGoal(p.focus.i);if(!goal().q.length)return editStep(-1);focusView();if(!box.open)box.showModal()}
 function focusView(){let f=p.focus;$('#fContent').innerHTML='<small>'+esc(goal().name)+' / Focus</small><h3>'+esc(goal().q[0].t)+'</h3><div class=ring><svg viewBox="0 0 200 200" aria-hidden=true><circle r=92 cx=100 cy=100 /><circle id=ringFill pathLength=1 r=92 cx=100 cy=100 /></svg><div id=digits></div></div>'+(!f?[5,15,25,45].map(m=>btn(m+' min','openFocus('+m+')',m===duration?'selected':'')).join('')+'<br>':'')+'<button id=fStart class=primary onclick="switchClock()"></button>'+btn('Mark done ✓','finishStep()')+(f?btn('End session','endFocus()'):'')+'<label>Work notes · saved with this step<textarea id=workNotes maxlength=4500 placeholder="What did I work on? What changed?"></textarea></label>'
 let t=goal().q[0],notes=$('#workNotes')
@@ -57,7 +58,8 @@ window.switchClock=()=>{let f=p.focus||{id:goal().q[0].id,i:p.i,left:duration*60
 window.endFocus=()=>{p.focus=null;save();box.close();tick()}
 function tick(){
  let f=p.focus,r=f?remain(f):duration*60,str=[Math.floor(r/60),r%60].map(v=>String(v).padStart(2,'0')).join(':')
- if(f?.end&&!r){f.left=f.end=0;save()}
+ if(f?.end&&!r){f.left=f.end=0;save();window.focusDone?.()}
+ document.title=f&&r?(f.end?'':'Paused ')+str+' · '+goal().q[0]?.t:pageTitle
  $('#miniClock').hidden=!f;$('#miniClock').textContent=r?(f?.end?'Focus ':'Paused ')+str:'Review task →'
  if($('#digits')){$('#ringFill').style.strokeDashoffset=1-r/((f?f.min:duration)*60);$('#digits').textContent=r?str:'Time’s up';$('#fStart').textContent=!f?'Start timer':!r?'Go again':f.end?'Pause':'Resume'}
 }

@@ -40,7 +40,7 @@
 .model{height:200px;perspective:700px;display:grid;place-items:center;cursor:grab;touch-action:none;background:#19232c;margin-top:32px}
 .model>div{width:165px;height:165px;position:relative;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(8deg)}
 .model>div>div{position:absolute;inset:0;filter:brightness(.52)}.model>div>div:last-child{filter:none}
-#postcards{background:#e7e1d6;min-height:0}
+
 .views{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw}
 .views button{display:block;text-align:left;font:clamp(26px,3vw,58px) editor;letter-spacing:-.04em}
 .cityPic{display:block;position:relative;width:100%;aspect-ratio:1.72;overflow:hidden;background:#29221a}

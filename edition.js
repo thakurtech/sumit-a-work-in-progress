@@ -53,13 +53,15 @@ let space=0,zone=0
 window.fromSuite=i=>{selectGoal(i);location.hash='strategy'}
 window.visit=i=>{
  space=i;let s=$('#space'),nav=$('#suiteNav');all('#spaces button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- s.className=['suiteView','cars','clockView'][i]
+ s.className=['suiteView','cars','clockView','cityView'][i]
  if(i===0){
  s.innerHTML='<div id=light></div>'+btn('The desk +','desk()','hotspot')+btn('Singapore +','fromSuite(5)','hotspot skyline')
  nav.innerHTML=btn('Sunrise','setLight(0)')+btn('Noon','setLight(1)')+btn('Dusk','setLight(2)')+btn('Night','setLight(3)')
  let h=(hour()+2.5)%24;setLight(h<6||h>=20?3:h<10?0:h<17?1:2)
  }else if(i===1){
  s.innerHTML='<div class=door></div>';nav.innerHTML=btn('Mercedes-Benz ↗','garage(0)')+btn('BE 6 ↗','garage(1)')
+ }else if(i===3){
+ s.innerHTML='<div class=views><button onclick="look(0)"><span class="cityPic"></span><span>Singapore <i>06:30</i> ↗</span></button><button onclick="look(1)"><span class="cityPic london"></span><span>London <i>20:00</i> ↗</span></button></div>';nav.innerHTML=btn('Plan the trips ↗','fromSuite(5)')
  }else{
  s.innerHTML='<svg viewBox="-120 -120 240 240" id=watchFace><defs><linearGradient id=metal><stop stop-color="#996538"/><stop offset=".4" stop-color="#ffedc6"/><stop offset=".65" stop-color="#ad7b49"/><stop offset="1" stop-color="#f4d599"/></linearGradient></defs><circle r="109" fill="url(#metal)"/><circle r="101" fill="#101e2b" stroke="#44311c" stroke-width="3"/>'+Array.from({length:60},(_,i)=>'<path transform="rotate('+6*i+')" stroke="#e8c695" stroke-width="'+(i%5?1:3)+'" d="M0 -95v'+(i%5?4:12)+'"/>').join('')+'<text y="-43" fill="#efdab9" text-anchor="middle" font-family="editor" font-size="17">ST</text><path id=shortHand stroke="#f7d5a3" stroke-width="5" d="M0 9V-51"/><path id=longHand stroke="#fff2d9" stroke-width="3" d="M0 12V-77"/><path id=secondHand stroke="#ed6a50" d="M0 18V-89"/><circle r="4" fill="#f4d499"/></svg><span id=localTime></span>'
  nav.innerHTML=['Delhi','Singapore','London'].map((n,i)=>btn(n,'watchZone('+i+')')).join('');watchZone(zone)

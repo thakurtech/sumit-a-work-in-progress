@@ -3,7 +3,7 @@ const exhibits=[
 ['Coffee','Five minutes to myself','If I could sit with myself over coffee, I’d ask which part of today I want to remember.','Write it down','archive'],
 ['First earnings','$75','A tenth grader earned this. I still remember the number.','Read about Ben','school'],
 ['Laptop','The things I build','A café point of sale, a notes app, little birthday websites. I keep finding reasons to build things.','Record a win','archive'],
-['Passport','Two cities','The first place I picture is Singapore. The second is London.','Open my travel plans','postcards'],
+['Passport','Two cities','The first place I picture is Singapore. The second is London.','Open my travel plans','cities'],
 ['Envelope','For a hard night','I wrote this for the version of me who’s convinced he’s run out of options.','Read the letter','letter']]
 const icons=[
 '<rect x="68" y="6" width="64" height="188" rx="12" fill="#493328"/><circle cx="100" cy="100" r="62" fill="#caa569"/><circle cx="100" cy="100" r="55" fill="#1e2d36"/>'+Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+' 100 100)" d="M100 51v7"/>').join('')+'<path fill="none" d="M70 83l30 17 27-29"/>',
@@ -45,7 +45,7 @@ function room(d){
  $('#roomList').innerHTML=rooms.map((r,i)=>'<button onclick="room('+(i-roomNo)+')" aria-pressed="'+(i===roomNo)+'">'+r[0]+'</button>').join('')
  const strip=$('#roomList');strip.scrollLeft=strip.children[roomNo].offsetLeft-strip.offsetLeft-strip.clientWidth/2+45
  studio.style.transition='none';placeCamera();studio.getBoundingClientRect();studio.style.transition=''
- if(!quiet.matches)studio.animate([{opacity:.1},{opacity:1}],{duration:650})
+ if(!quiet.matches&&!document.startViewTransition)studio.animate([{opacity:.1},{opacity:1}],{duration:650})
 }
 function inspectObject(n){
  const [name,title,copy,action,target]=exhibits[n]
@@ -56,7 +56,7 @@ function inspectObject(n){
  model.onpointermove=e=>{if(startX==null)return;angle+=(e.clientX-startX)*.95;startX=e.clientX;shape.style.rotate='y '+angle+'deg'}
  model.onpointerup=model.onpointercancel=()=>startX=null
  model.onkeydown=e=>{if(e.key.startsWith('Arrow')){angle+=e.key==='ArrowLeft'?-20:20;shape.style.rotate='y '+angle+'deg'}}
- $('#objectLink').onclick=()=>{$('#exhibit').close();if(target==='letter')showLetter();else location.hash=target}
+ $('#objectLink').onclick=()=>{$('#exhibit').close();if(target==='letter')showLetter();else {if(target==='cities')visit(3);location.hash=target==='cities'?'suite':target}}
  let planLink=document.createElement('button');planLink.className='line';planLink.style.display='block';let goalId=[4,2,1,3,5,0][n];planLink.textContent='Plan · '+currentPlan().g[goalId].name+' →';planLink.onclick=()=>{$('#exhibit').close();selectGoal(goalId);location.hash='today'};$('#detail').append(planLink)
  $('#exhibit').showModal()
 }

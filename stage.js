@@ -4,10 +4,9 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),span=(v,a,b)=>clamp((v-a)/(b-
 const smooth=t=>t*t*(3-2*t)
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),blend=(a,b,t)=>{a=rgb(a);b=rgb(b);return 'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],t)))+')'}
 const moving=()=>!quiet.matches
-const go=id=>{if(id==='cover')scrollTo({top:0});else document.getElementById(id).scrollIntoView();history.replaceState(null,'','#'+id)}
+const go=id=>{if(window.travel)return travel(id);if(id==='cover')scrollTo({top:0});else document.getElementById(id).scrollIntoView();history.replaceState(null,'','#'+id)}
 window.toCover=()=>go('cover')
 all('a[href="#cover"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toCover()}))
-addEventListener('hashchange',()=>{if(location.hash==='#cover')scrollTo({top:0})})
 
 /* One loop eases every scroll-linked scene, then sleeps */
 const scenesOn=[]
@@ -77,7 +76,7 @@ const stops=[
 ['College','Always room for one more person in the frame.','friends','All of us','#2b2320',[[12,-38,4,28,-60,18],[13,40,-20,30,-200,-16],[0,36,17,30,-60,-12]]],
 ['2024','Engineering classes. Then the night shift.','now','After hours','#0b111b',[[16,-34,10,28,-40,16],[17,-17,-27,20,-330,8],[1,33,-6,40,-120,-16]]],
 ['2026','On the other side of the call.','evidence','Evidence room','#2a1720',[[15,34,-4,32,-50,-16],[18,-34,9,34,-140,14]]],
-['2032','Two coffees by the window. Imagined, for now.','postcards','Two cities','#46272b',[['sg',-34,-16,48,-120,14],['uk',33,17,46,-60,-14]]],
+['2032','Two coffees by the window. Imagined, for now.','suite','Two cities','#46272b',[['sg',-34,-16,48,-120,14],['uk',33,17,46,-60,-14]]],
 ['Today','Hey, Sumit.','end','My letter','#141a24',[[5,-32,3,32,-50,14],[4,33,-4,30,-140,-14]]]]
 const flight=$('#flight'),links=all('.stops a'),parts=[];let stopNow=-1,starsAt=0
 stops.forEach(([label,,,,,pics],i)=>{
@@ -104,7 +103,7 @@ function fly(p){
  $('#timeline').style.background=blend(stops[l][4],stops[Math.min(l+1,6)][4],t)
  links.forEach((a,i)=>a.style.setProperty('--fill',clamp(at-i+(i===6?1:0))))
  if(near!==stopNow){stopNow=near;const s=stops[near];links.forEach((a,i)=>a.setAttribute('aria-current',i===near))
- const box=$('#stopText');box.innerHTML='<p>'+s[1]+'</p><button>'+s[3]+' ↗</button>';box.lastChild.onclick=()=>go(s[2])
+ const box=$('#stopText');box.innerHTML='<p>'+s[1]+'</p><button>'+s[3]+' ↗</button>';box.lastChild.onclick=()=>{if(s[2]==='suite')visit(3);go(s[2])}
  box.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:600,easing:'cubic-bezier(.2,.75,.15,1)'})}
  const w=innerWidth,h=innerHeight,speed=clamp(cam-starsAt,-260,260);starsAt=cam
  ink.clearRect(0,0,w,h);ink.lineCap='round'
@@ -135,7 +134,7 @@ addEventListener('resize',()=>{sizeSky();redraw()})
 const eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');eye.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'})
 const veiled='.print>button,.friends-grid button,#watch,#mirror,.compare,#proofPhoto,#space,.views .cityPic'
 all('main h2,main section article>*:not(h2),#today .planning>div,#road,.tools,.gallery,#stage,'+veiled).forEach(el=>{
- if(el.closest('#cover,.finalText')||(el.matches('article *')&&el.closest('#road')))return
+ if(el.closest('#cover,.finalText,#grow')||(el.matches('article *')&&el.closest('#road')))return
  el.classList.add('rv');if(el.matches(veiled))el.classList.add('unveil')
  const n=[...el.parentElement.children].filter(c=>c.classList.contains('rv')).indexOf(el);el.style.setProperty('--d',Math.min(n,4)*.09+'s');eye.observe(el)
 })
@@ -209,7 +208,7 @@ const finder=$('#finder'),field=$('#findText'),list=$('#found');let hits=[],pick
 function everything(){
  const p=currentPlan(),to=id=>()=>go(id)
  return [
- ['Start a 15 minute focus session','Action',()=>openFocus(15)],['Add a step to my plan','Action',()=>editStep(-1)],['Log progress','Action',()=>logValue()],['Record a win','Action',()=>journal('Achievement')],
+ ['Check in with myself','Action',to('daily')],['See my week as a poster','Action',()=>openWeek()],['Start a 15 minute focus session','Action',()=>openFocus(15)],['Add a step to my plan','Action',()=>editStep(-1)],['Log progress','Action',()=>logValue()],['Record a win','Action',()=>journal('Achievement')],
  ['Read my rough-day letter','Action',()=>showLetter()],['Take a minute and breathe','Action',()=>routeMood(4)],['Talk to myself','Action',()=>reflect()],['Play my story','Action',()=>startFilm()],['Sound on or off','Action',()=>music()],['Voice note','Action',()=>journal('Voice note')],['Export journal and plan','Action',()=>backup()],
  ...p.g.flatMap((g,i)=>[[g.name+' · '+g.title,'Goal',()=>{selectGoal(i);go('today')}],...g.q.map(t=>[t.t,g.name+' step',()=>{selectGoal(i);go('today')}])]),
  ...chapters.map(s=>[s.dataset.title,'Chapter',to(s.id)]),
@@ -223,13 +222,14 @@ function search(){
 }
 function choose(i){pickAt=hits.length?(i+hits.length)%hits.length:0;all('#found [role=option]').forEach((o,j)=>o.setAttribute('aria-selected',j===pickAt));const o=$('#hit'+pickAt);field.setAttribute('aria-activedescendant',o?o.id:'');o?.scrollIntoView({block:'nearest',behavior:'instant'})}
 function take(i){const h=hits[i];if(h){finder.close();h[2]()}}
-window.openFinder=()=>{if($('dialog[open]'))return;field.value='';finder.showModal();search();field.focus();storeNotes('read').then(n=>saved=n).catch(()=>{})}
+window.openFinder=(q='')=>{if($('dialog[open]'))return;field.value=q;finder.showModal();search();field.focus();storeNotes('read').then(n=>saved=n).catch(()=>{})}
 field.oninput=search
 field.onkeydown=e=>{const k={ArrowDown:()=>choose(pickAt+1),ArrowUp:()=>choose(pickAt-1),Enter:()=>take(pickAt)}[e.key];if(k){e.preventDefault();k()}}
 list.onclick=e=>{const o=e.target.closest('[role=option]');if(o)take(+o.dataset.i)}
 addEventListener('keydown',e=>{const typing=e.target.matches?.('input,textarea,select');if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing)){e.preventDefault();openFinder()}})
 $('#find').title='Search ( / or Ctrl K )'
 
+window.stStage={say,burst,scene,clamp,span,mix,smooth,moving,wake}
 function mode(){root.classList.toggle('motion',moving())
  if(!moving())for(const el of [folio,cover,first,last,$('#veil'),...edges,...all('.leaf')])for(const k of ['transform','opacity','zIndex'])el.style[k]=''
  redraw()}
