@@ -24,7 +24,7 @@ function selectCover(i,manual=false){
  icon();schedule()
 }
 function change(d){selectCover(pick+d,true)}
-function canRun(){return playing&&!document.hidden&&!$('dialog[open]')&&!drag&&scrollY<innerHeight*.65}
+function canRun(){return playing&&!document.hidden&&!$('dialog[open]')&&!drag&&scrollY<innerHeight*.04}
 function schedule(){
  cancelAnimationFrame(raf);raf=0;prevTime=0
  film.style.setProperty('--elapsed',playing?elapsed/6800:1)
@@ -83,14 +83,7 @@ function track(){
  links.forEach((a,i)=>a.setAttribute('aria-current',i===k));lastChapter=k
  if(chapters[k]?.id!=='future')stopDay()
  }
- if(sy<vh){
  if(!raf&&canRun())schedule()
- if(!quiet.matches){
- $('#cover h1').style.translate='0 '+sy*.13+'px'
- $('.edition').style.translate='0 '+sy*.06+'px'
- $('.folio').style.transform='translateY('+(-sy*.033)+'px)'
- }
- }
 }
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(track)}},{passive:true})
 addEventListener('resize',track);track()

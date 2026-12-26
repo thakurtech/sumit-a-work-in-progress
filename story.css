@@ -44,7 +44,7 @@
 .views{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw}
 .views button{display:block;text-align:left;font:clamp(26px,3vw,58px) editor;letter-spacing:-.04em}
 .cityPic{display:block;position:relative;width:100%;aspect-ratio:1.72;overflow:hidden;background:#29221a}
-.cityPic:before{content:'';position:absolute;inset:0;background:url(cities.png) 68% top/cover no-repeat;transition:transform 1.5s}
+.cityPic:before{content:'';position:absolute;inset:0;background:url(cities.webp) 68% top/cover no-repeat;transition:transform 1.5s}
 .cityPic.london:before{background-position:60% bottom}
 .cityPic:before{background-size:max(100%,200cqh) auto}
 .cityPic{container-type:size;height:auto}
@@ -96,13 +96,5 @@
 #stage .treasure svg{pointer-events:none}
 #stage .plinth:after{height:40vh}
 #museum .floor{background:repeating-linear-gradient(90deg,#3a2a1980 0 2px,transparent 2px 7%),linear-gradient(#513728,#c1a381 50%,#513728)}
-#timeline{padding:62px 6%;background:#14202b;color:#f5f1e7}
-#timeline small{opacity:.8;margin-bottom:24px}
-#timeline>div{display:flex;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
-#timeline a{flex:1;min-width:124px;padding:22px 12px 16px 0;position:relative;font:italic 32px editor;scroll-snap-align:start}
-#timeline a:before{content:'';height:1px;background:#f1dbc477;position:absolute;left:0;right:0;top:6px}
-#timeline a:after{content:'';width:9px;height:9px;position:absolute;top:2px;left:0;border-radius:50%;background:#dbb783;transition:scale .25s}
-#timeline a:hover:after{scale:1.4}
-#timeline span{display:block;font:13px dm;margin-top:6px}
 #archive details[open] summary{color:#87462e}
 #entry input[type=file]{padding:12px 0}

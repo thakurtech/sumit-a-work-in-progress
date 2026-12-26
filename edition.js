@@ -69,7 +69,7 @@ window.watchZone=i=>{zone=i;all('#suiteNav button').forEach((b,j)=>b.setAttribut
 function drawWatch(){if(space!==2)return;let time=new Date().toLocaleTimeString('en-GB',{timeZone:['Asia/Kolkata','Asia/Singapore','Europe/London'][zone]}),[h,m,s]=time.split(':').map(Number)
  $('#localTime').textContent=time;['short','long','second'].forEach((k,i)=>$('#'+k+'Hand').setAttribute('transform','rotate('+[h*30+m/2,m*6+s/10,s*6][i]+')'))}
 setInterval(drawWatch,1000)
-window.setLight=n=>{$('#light').style.background=['#ff953005','#fffde625','#9e3a3260','#071533be'][n];all('#suiteNav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
+window.setLight=n=>{$('#light').style.background=['#ff953005','#fffde625','#9e3a3260','#07153378'][n];all('#suiteNav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
 window.desk=()=>show('<small>At my desk</small><h3>Before the first meeting.</h3>'+[3,1,0,2,5].map(i=>btn(mission(i).title+' ↗','stUI.sheet.close();fromSuite('+i+')')).join('<br>'))
 window.garage=i=>show('<small>Dream garage</small><h3>'+(i?'BE 6':'Mercedes-Benz')+'</h3><p>'+(i?'Date night. Phones down, the long way home.':'My everyday drive. First I want to know what it would actually cost to own.')+'</p>'+btn('Plan ownership costs →','stUI.sheet.close();carStep('+i+')','primary'))
 window.carStep=i=>{selectGoal(1);location.hash='today';editStep(-1,'Compare purchase, insurance and annual running costs for the '+(i?'BE 6':'Mercedes-Benz'))}

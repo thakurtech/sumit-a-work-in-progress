@@ -29,7 +29,7 @@ function placeCamera(){
 function room(d){
  roomNo=(roomNo+d+6)%6;yaw=0;position=0
  const [label,works,objects]=rooms[roomNo]
- studio.style.setProperty('--vista',roomNo<4?'url(rooms.png)':'url(cities.png)');studio.style.setProperty('--place',roomNo<4?((roomNo%2)*100+'% '+(roomNo>1?100:0)+'%'):('50% '+(roomNo===4?0:100)+'%'));studio.style.setProperty('--zoom',roomNo<4?'202% 202%':'cover')
+ studio.style.setProperty('--vista',roomNo<4?'url(rooms.webp)':'url(cities.webp)');studio.style.setProperty('--place',roomNo<4?((roomNo%2)*100+'% '+(roomNo>1?100:0)+'%'):('50% '+(roomNo===4?0:100)+'%'));studio.style.setProperty('--zoom',roomNo<4?'202% 202%':'cover')
  $('#roomHeading').textContent=label
  $('#roomIndex').textContent='0'+(roomNo+1)+' / 06'
  studio.innerHTML='<div class="floor"></div><div class="roof"></div>'
