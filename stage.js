@@ -135,7 +135,7 @@ addEventListener('resize',()=>{sizeSky();redraw()})
 const eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');eye.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'})
 const veiled='.print>button,.friends-grid button,#watch,#mirror,.compare,#proofPhoto,#space,.views .cityPic'
 all('main h2,main section article>*:not(h2),#today .planning>div,#road,.tools,.gallery,#stage,'+veiled).forEach(el=>{
- if(el.closest('#cover,.finalText')||(el.matches('article *')&&el.closest('#road')))return
+ if(el.closest('#cover,.finalText,#grow')||(el.matches('article *')&&el.closest('#road')))return
  el.classList.add('rv');if(el.matches(veiled))el.classList.add('unveil')
  const n=[...el.parentElement.children].filter(c=>c.classList.contains('rv')).indexOf(el);el.style.setProperty('--d',Math.min(n,4)*.09+'s');eye.observe(el)
 })
@@ -230,6 +230,7 @@ list.onclick=e=>{const o=e.target.closest('[role=option]');if(o)take(+o.dataset.
 addEventListener('keydown',e=>{const typing=e.target.matches?.('input,textarea,select');if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing)){e.preventDefault();openFinder()}})
 $('#find').title='Search ( / or Ctrl K )'
 
+window.stStage={scene,clamp,span,mix,smooth,moving,wake}
 function mode(){root.classList.toggle('motion',moving())
  if(!moving())for(const el of [folio,cover,first,last,$('#veil'),...edges,...all('.leaf')])for(const k of ['transform','opacity','zIndex'])el.style[k]=''
  redraw()}

@@ -1,0 +1,42 @@
+/* My year */
+#year{background:#0c121b;color:#fff4df;display:grid;grid-template-columns:.8fr 1.2fr;gap:5%;align-items:center;padding:90px 7%}
+#year h2{margin:18px 0 22px;font-variant-numeric:lining-nums}#year em{color:#efcd98}
+#year p{margin:0 0 10px;color:#dcd3c4}
+#dayCard{min-height:190px;border-top:1px solid #ffffff38;margin-top:26px;padding-top:20px}
+#dayCard h3{font:34px/1.1 editor;margin:0 0 12px;font-variant-numeric:lining-nums}
+#dayCard ul{margin:0 0 12px;padding:0;list-style:none;max-height:150px;overflow:auto}#dayCard li{padding:5px 0;line-height:1.45;overflow-wrap:anywhere}
+#dayCard li b{font-weight:400;color:#e6bb90}
+#dayCard button{border-bottom:1px solid;padding:9px 0;margin-right:22px}
+.dayPick{display:block;font-size:14px;margin-top:20px;color:#c9c2b5}
+#dayRange{accent-color:#e6bb90;padding:0;border:0;height:44px;cursor:pointer}
+.bloom{justify-self:center;width:min(100%,82svh)}
+#bloom{width:100%;display:block;stroke:none;overflow:visible;cursor:crosshair;touch-action:pan-y}
+#bloom circle{fill:#ffffff24;transform-box:fill-box;transform-origin:center}
+#bloom .past{fill:#6f7f95}#bloom .lit{fill:#f2c078}#bloom .due{fill:none;stroke:#e8788a;stroke-width:1.8}
+#bloom .due.lit{fill:#f2c078}
+#bloom .now{fill:#fff}#bloom #halo{fill:none;stroke:#fff;stroke-width:1.2}
+#bloom #cursor{fill:none;stroke:#fff4df;stroke-width:1.4;pointer-events:none;transition:cx .25s,cy .25s}
+.motion #bloom #halo{animation:halo 2.6s ease-out infinite}@keyframes halo{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.motion #bloom .d{transition:transform .8s cubic-bezier(.2,.75,.15,1) var(--w),opacity .5s var(--w)}
+.motion #bloom:not(.on) .d{transform:scale(0);opacity:0}
+.key{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:14px;color:#c9c2b5}
+.key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#f2c078}
+.key .k2:before{background:none;box-shadow:inset 0 0 0 2px #e8788a}.key .k3:before{background:#fff}
+
+/* Growing up */
+#grow{background:#0b0f16;color:#f7f0e2;padding:0;overflow:visible}
+.growStage{position:relative;min-height:100svh;overflow:hidden}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.growText{position:absolute;left:7%;bottom:12svh;max-width:40%;pointer-events:none}
+.growText small{color:#e6bb90}.growText h2{margin:16px 0;font-size:clamp(54px,7vw,132px)}.growText p{font:italic clamp(23px,2.2vw,36px)/1.25 editor;margin:0}
+#grow.live{height:440svh}#grow.live .growStage{position:sticky;top:0;height:100svh}
+.ages{position:absolute;inset:14svh 7% 14svh 48%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:center}
+.ages i{aspect-ratio:.75;background-repeat:no-repeat}
+#grow.live .ages,#grow:not(.live) canvas{display:none}
+
+#install{margin-top:14px}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+#year{grid-template-columns:1fr;gap:26px;padding:85px 6%}.bloom{grid-row:1;width:100%}#dayCard{min-height:150px}
+.growText{left:6%;right:6%;max-width:none;bottom:7svh;text-align:center}.growText small{justify-content:center}.growText h2{font-size:min(15vw,66px);margin:8px 0}
+.ages{inset:16svh 6% auto}
+}
