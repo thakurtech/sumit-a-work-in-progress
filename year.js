@@ -8,6 +8,7 @@ const spot=i=>{const a=i*2.399963,r=10.3*Math.sqrt(i+.6);return [Math.cos(a)*r,M
 function gather(){
  const p=currentPlan(),days={},add=(d,k,v)=>{((days[d]??={done:[],note:[],due:[]})[k]).push(v)}
  p.done.forEach(t=>add(t.d,'done',t.t));notes.forEach(n=>add(fmt(new Date(n.added)),'note',n.kind+' · '+n.title))
+ Object.entries(stDaily.all()).forEach(([d,v])=>{if(v.m){add(d,'note','Felt '+stDaily.moods[v.m-1].toLowerCase()+(v.n?' · '+v.n:''));days[d].m=v.m}})
  p.g.forEach(g=>{g.road?.q?.forEach(m=>{if(!m.done)add(m.d,'due',g.name+' · '+m.t)});g.q.forEach(t=>{if(t.due)add(t.due,'due',t.t)})})
  return days
 }
@@ -18,7 +19,7 @@ function draw(){
  if(picked===null||picked>=total)picked=now
  let lit=0,html=''
  for(let i=0;i<total;i++){const d=days[dateAt(from,i)],n=d?d.done.length+d.note.length:0,[x,y]=spot(i);if(n)lit++
- html+='<circle class="d'+(i<now?' past':'')+(n?' lit':'')+(d?.due.length?' due':'')+(i===now?' now':'')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(n?Math.min(7.4,4.6+n*.7):i===now?5:d?.due.length?4.6:2.7)+'" style="--w:'+(i*2.4|0)+'ms"/>'}
+ html+='<circle class="d'+(i<now?' past':'')+(n?' lit':'')+(d?.due.length?' due':'')+(i===now?' now':'')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(n?Math.min(7.4,4.6+n*.7):i===now?5:d?.due.length?4.6:2.7)+'" style="'+(d?.m&&i!==now?'fill:'+stDaily.tint(d.m)+';':'')+'--w:'+(i*2.4|0)+'ms"/>'}
  const [hx,hy]=spot(now);svg.innerHTML=html+'<circle id=halo cx="'+hx+'" cy="'+hy+'" r="7"/><circle id=cursor r="10"/>'
  range.max=total-1
  $('#dayCount').textContent=now+1;$('#yearSpan').textContent='20 March '+y+' to 19 March '+(y+1)
@@ -45,7 +46,7 @@ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){svg.classList
 /* The timer answers when it ends */
 let bell;const clock=window.switchClock
 window.switchClock=()=>{try{bell??=new AudioContext();bell.resume()}catch{}clock()}
-window.focusDone=()=>{
+window.focusDone=()=>{countFocus();stUI.save()
  navigator.vibrate?.([180,90,180]);if(!bell||bell.state!=='running')return
  ;[523.25,659.25,783.99].forEach((f,i)=>{const o=bell.createOscillator(),g=bell.createGain(),t=bell.currentTime+i*.28;o.frequency.value=f;o.connect(g).connect(bell.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.start(t);o.stop(t+1.9)})
 }

@@ -209,7 +209,7 @@ const finder=$('#finder'),field=$('#findText'),list=$('#found');let hits=[],pick
 function everything(){
  const p=currentPlan(),to=id=>()=>go(id)
  return [
- ['Start a 15 minute focus session','Action',()=>openFocus(15)],['Add a step to my plan','Action',()=>editStep(-1)],['Log progress','Action',()=>logValue()],['Record a win','Action',()=>journal('Achievement')],
+ ['Check in with myself','Action',to('daily')],['See my week as a poster','Action',()=>openWeek()],['Start a 15 minute focus session','Action',()=>openFocus(15)],['Add a step to my plan','Action',()=>editStep(-1)],['Log progress','Action',()=>logValue()],['Record a win','Action',()=>journal('Achievement')],
  ['Read my rough-day letter','Action',()=>showLetter()],['Take a minute and breathe','Action',()=>routeMood(4)],['Talk to myself','Action',()=>reflect()],['Play my story','Action',()=>startFilm()],['Sound on or off','Action',()=>music()],['Voice note','Action',()=>journal('Voice note')],['Export journal and plan','Action',()=>backup()],
  ...p.g.flatMap((g,i)=>[[g.name+' · '+g.title,'Goal',()=>{selectGoal(i);go('today')}],...g.q.map(t=>[t.t,g.name+' step',()=>{selectGoal(i);go('today')}])]),
  ...chapters.map(s=>[s.dataset.title,'Chapter',to(s.id)]),

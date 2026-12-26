@@ -1,0 +1,36 @@
+/* Check in: the orb takes the day's mood and energy */
+#daily{background:#130f18;color:#fff4df;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:90px 7%;--gold:#efcd98}
+#daily:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 27% 46%,var(--mood,#c98a7a),transparent 58%);opacity:.2;transition:opacity .6s}
+#daily>*{position:relative}
+.orbBox{align-self:start;position:sticky!important;top:4svh;display:grid;justify-items:center}
+#orb{width:min(100%,58svh);aspect-ratio:1;display:block}
+#orb.flat{border-radius:50%;scale:.7;background:radial-gradient(circle at 36% 30%,#fff4df,var(--mood) 45%,#130f18)}
+#orbWord{font:italic clamp(38px,4vw,64px)/1 editor;margin-top:-10px}
+#weekOrbs{display:flex;gap:10px;margin-top:30px}
+#weekOrbs button{width:44px;display:grid;justify-items:center;gap:8px;font-size:13px;color:#d6cbc3;padding:6px 0}
+#weekOrbs i{width:30px;height:30px;border-radius:50%;border:1px dashed #ffffff5c}
+#weekOrbs i.on{border:0;background:radial-gradient(circle at 35% 30%,#fff6e0,var(--c) 48%,#130f18 130%)}
+#daily h2{margin:16px 0 26px}#daily em{color:#efcd98}
+#checkIn label{display:grid;grid-template-columns:1fr auto;font-size:15px;color:#e2d6cb;margin-bottom:12px}
+#checkIn label>input{grid-column:1/-1}
+#checkIn output{color:#fff4df;font:italic 23px/1 editor}
+#checkIn input[type=range]{height:44px;padding:0;border:0;accent-color:#efcd98;cursor:pointer}
+#checkIn [name=n]{font:italic 24px editor;padding:10px 0;color:#fff4df}#checkIn [name=n]::placeholder{color:#bfb1ad}
+#daily .primary,#week .primary{background-color:#f6e6cc;color:#321520;padding:15px 26px;border-radius:40px;margin-top:10px}
+#careNote{font:italic 23px/1.3 editor;margin-top:14px}#careNote button{font:15px dm;border-bottom:1px solid;padding:8px 0;margin:6px 20px 0 0}
+#habits{margin-top:30px;border-top:1px solid #ffffff33}
+.habit{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff22;padding:9px 0}
+.habit>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.habit small{display:block;font:13px dm;letter-spacing:0;text-transform:none;color:#cbbdb4;margin-top:3px}
+.habit .days{display:flex}
+.habit .days button{width:30px;height:44px;display:grid;place-items:center}
+.habit .days i{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff70;transition:background .3s,scale .4s cubic-bezier(.2,.75,.15,1)}
+.habit .days [aria-pressed=true] i{background:#efcd98;border-color:#efcd98;scale:1.12}
+.habit .days button:last-child i{outline:1px solid #ffffff70;outline-offset:3px}
+.habit .gone{width:32px;height:44px;font-size:20px;color:#bfaea8}
+#addHabit{display:flex;gap:14px;align-items:center}#addHabit input{border:0;padding:14px 0;min-width:0;font-size:15px}#addHabit input::placeholder{color:#cbbdb4}#addHabit button{white-space:nowrap;flex:none;padding:10px 0;color:#efcd98}
+#daily>.dailyText>.line{margin-top:18px}
+#week{width:min(94vw,520px);padding:16px;background:#1c1119;color:#fff4df}
+#week .close{position:absolute;right:22px;top:22px}
+#poster{width:auto;max-width:100%;max-height:72svh;display:block;margin:auto}
+.weekActions{display:flex;gap:26px;align-items:center;justify-content:center;padding:14px 0 4px}#week .primary{margin:0}
+@media(max-width:760px){.orbBox{position:relative!important;top:0}#daily{grid-template-columns:1fr;gap:26px;padding:80px 6%}#orb{width:min(74vw,38svh)}#weekOrbs{gap:4px;margin-top:20px}.habit .days button{width:26px}}
