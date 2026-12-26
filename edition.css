@@ -1,0 +1,66 @@
+#welcome{position:absolute;right:5%;top:46%;z-index:3;color:#642132;font:13px dm;border-bottom:1px solid;padding:9px 0}
+#strategy,#suite,#even{background:#0e1a26;color:#fff4df;--gold:#e4be8c;padding:92px 7%}
+#strategy h2,#suite h2,#even h2,#evidence h2{font:clamp(66px,9vw,148px)/.96 editor;margin:26px 0 44px;letter-spacing:-.065em}
+#strategy em,#suite em,#even em{color:#efcd98}
+#strategy button,.switches button,#suiteNav button{font:16px dm;padding:12px 0}
+#strategy button:hover,.switches button:hover,#suiteNav button:hover,#strategy .chosen,#suite button[aria-pressed=true]{color:#e4be8c;text-decoration:underline;text-underline-offset:7px}
+#missions,.switches,#suiteNav,.shortcuts{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center}
+#missions{border-bottom:1px solid #ffffff45}
+#road{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:48px auto 0;overflow-wrap:anywhere}
+#road h3,#proofText h3{font:clamp(42px,5vw,87px)/1 editor;letter-spacing:-.05em;margin:16px 0 36px}
+#road p{font-size:18px;margin:8px 0}
+#road .rec{color:#e4be8c;margin-top:25px;font:12px dm;text-transform:uppercase;letter-spacing:.14em}
+#road .golden,.hotspot{background:#ffe6bf;color:#271913!important;padding:13px 20px;border-radius:38px;margin-right:20px}
+#road .milestone{width:100%;display:flex;gap:22px;padding:22px 0;border-bottom:1px solid #ffffff40;text-align:left;line-height:1.45}
+.milestone b{font:46px editor;color:#dfbd8a}
+.milestone small{display:block;margin-bottom:7px}
+.milestone[aria-pressed=true]{opacity:.65}
+#evidence{padding:95px 8%}
+.proof{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%;overflow-wrap:anywhere}
+#proofPhoto{background:white;box-shadow:0 14px 48px #31161725;padding:12px;max-width:400px;margin:auto;width:100%}
+#proofPhoto>img,#proofPhoto .frame{width:100%;object-fit:contain;max-height:53vh}
+#proofPhoto [data-photo="6"] img{width:180%;left:-21%;height:auto}
+#evidence .switches button{border-bottom:1px solid}
+#evidence .switches button:hover{color:#802034}
+#suite{background:linear-gradient(#131c26,#100d10)}
+#space{aspect-ratio:2;position:relative;overflow:hidden;background:url(penthouse.png) center top/100% 201%;margin-top:16px}
+#space.cars{background-position:bottom}
+.door,#light{position:absolute;inset:0;transition:background 1.25s}
+.door{background:repeating-linear-gradient(#231e1c,#3e352e 12px,#171615 13px);animation:garageOpen 1.65s cubic-bezier(.5,0,.2,1) both}
+@keyframes garageOpen{to{transform:translateY(-101%)}}
+.hotspot{position:absolute;left:40%;top:68%;font:14px dm;box-shadow:0 0 0 7px #ffffff26}
+.skyline{top:20%;left:62%}
+#space.clockView{background:radial-gradient(#344352,#0b0e12);display:grid;justify-items:center;align-content:center}
+#watchFace{width:min(34vw,43vh);filter:drop-shadow(0 15px 18px #0009);stroke:none}
+#localTime{font:24px dm;letter-spacing:.15em;font-variant-numeric:tabular-nums}
+#even{background:radial-gradient(ellipse at 50% 100%,#753440,#220f19 82%);display:grid;justify-items:center;text-align:center;align-content:center}
+#even p{font:clamp(26px,3.2vw,56px)/1.2 editor;max-width:900px;margin:14px auto}
+#even .line{margin:14px}
+#arrangement{font:16px dm;padding:9px;margin:6px;max-width:65%}
+#prologue .sound{position:absolute;top:5%;left:6%;padding:12px;z-index:4}
+#prologue b{animation-duration:2.105s}
+#prologue div{background:radial-gradient(ellipse at 60% 30%,#542637,#0d121a 70%);perspective:950px}
+#prologue .frame{animation:pull 2.105s both}
+@keyframes pull{from{translate:0 0 125px;rotate:-4deg}to{translate:0 0 -50px;rotate:1deg}}
+#prologue div:after{content:"";position:absolute;inset:0;background:linear-gradient(114deg,transparent 34%,#ffe5ba19 46%,transparent 60%);animation:gleam 4.21s infinite;pointer-events:none}
+@keyframes gleam{from{translate:-100% 0}to{translate:100% 0}}
+#prologue{overflow:hidden}
+#today .shortcuts{gap:0 16px;margin-bottom:12px}
+#today .shortcuts a{color:#e6bb90;margin:0;font-size:14px}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+#welcome{top:auto;right:auto;left:6%;bottom:10.2%;padding:0;border:0;font-size:12px}
+#cover .edition{top:78%}#cover .edition strong{font-size:min(7.4vw,4.9svh)}
+#strategy,#suite,#even,#evidence{padding:85px 6%;min-height:0}
+#road,.proof{grid-template-columns:1fr;gap:28px;margin-top:25px}
+#missions,.switches,#suiteNav{gap:0 20px}
+#space{aspect-ratio:1.26;background-size:160% 201%}
+#space.cars{aspect-ratio:2;background-size:100% 201%}
+#watchFace{width:53vw}
+#space.clockView{aspect-ratio:1}
+.hotspot{font-size:12px;padding:9px;left:33%}.skyline{left:64%}
+#proofPhoto{width:76%}
+#today .shortcuts a{padding:7px 0;font-size:13px}
+#even{min-height:90svh}
+}
+@media(max-height:670px) and (max-width:760px){#welcome{bottom:10.7%;font-size:10px}#goPlan{padding:10px}#cover .edition{top:77%}}
+@media(prefers-reduced-motion:reduce){.door{display:none}#prologue .frame,#prologue div:after{animation:none}}

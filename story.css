@@ -1,0 +1,108 @@
+[hidden]{display:none!important}
+#cover .foot{bottom:3%}#watchFilm{display:flex;gap:14px;align-items:center;background:#141922;color:#fffaf2;font:14px dm;padding:15px 24px;border-radius:50px}
+#watchFilm svg{width:14px;fill:#fffaf2;stroke:none}#watchFilm span{font-size:11px;color:#e4c795}#watchFilm:hover{background:#943a28}
+#rail{position:absolute;left:50%;transform:translateX(-50%)}#rail a{width:16px}
+#routes,#entry,#exhibit{padding:38px;width:min(570px,94vw)}#routes h3{margin-bottom:26px}
+#options button,.direct{display:block;width:100%;text-align:left;font:18px dm;padding:17px 0;border-bottom:1px solid #151b2328}
+.direct{color:#923e26}#options button:after{content:'↗';float:right}
+#cinema{width:100vw;max-width:none;height:100svh;max-height:none;padding:0;background:#101419;color:#f4efe6;overflow:auto}
+#cinema>.close{position:absolute;right:4%;top:4%;z-index:5;border:1px solid #fff6}
+#scene{min-height:100%;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:7svh 7vw 14svh;touch-action:pan-y}
+.filmStill{height:72svh;display:grid;place-items:center;animation:printIn 1.2s both;overflow:hidden}
+.filmStill>.frame{width:min(100%,calc(70svh * var(--ratio)));animation:slow 14s both linear}
+@keyframes slow{from{scale:.94}to{scale:1}}
+#scene article{animation:enter 1.15s .25s both}#scene h2{font-size:clamp(56px,6.5vw,130px);line-height:.97;margin:26px 0}
+#scene small,#ageLine{color:#dfbe8a}#scene p{color:#e5ddd2}
+#cinema.stopped #scene *{animation-play-state:paused}#cinema.stopped #scene .outro{animation:none}
+#transport{position:absolute;bottom:0;width:100%;padding:14px 6vw 3vh;background:linear-gradient(transparent,#101419 25%)}
+#transport>div{display:flex;align-items:center;gap:24px}#filmTime{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+#seek{accent-color:#e3bb8a;cursor:pointer;padding:0;border:0;margin:0 0 10px;height:20px}
+#transport button{min-height:34px}#transport button:not(#playPause){font-size:24px}
+.outro{grid-column:1/-1;text-align:center}.outro small{display:block}
+#museum{background:#131619;padding:88px 0 42px;min-height:100svh}
+.museumTitle,.roomBar,#roomList,#directions{display:flex;align-items:center;justify-content:space-between}
+.museumTitle,.roomBar{margin:0 6%}.museumTitle h2{margin:0 0 26px;font:italic clamp(55px,6vw,100px)/1 editor;letter-spacing:-.06em}
+#stage{height:61svh;min-height:320px;position:relative;overflow:hidden;touch-action:pan-y;background:#625442;isolation:isolate}
+#studio{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.65,.04,.2,1)}
+.partition,.floor,.roof{position:absolute;width:100%;backface-visibility:hidden}
+.partition{inset:0;display:flex;align-items:center;justify-content:center;gap:min(9vw,14vh);background:radial-gradient(ellipse 30% 70% at 36% 33%,#fff8e5,transparent),radial-gradient(ellipse 19% 69% at 69% 39%,#efdebd,transparent),linear-gradient(#493f33,#b1a48e 23%,#9c917f 70%,#564e43 98%,#332c26 99%);transform-style:preserve-3d}
+.floor,.roof{height:calc(2 * var(--r));left:0;top:100%;transform-origin:top;transform:rotateX(90deg);background:repeating-linear-gradient(90deg,#b19a7744 0 2px,transparent 2px 10%),linear-gradient(#3d3329,#92816d 50%,#3d3329)}
+.roof{top:0;transform:rotateX(90deg) rotateY(180deg);background:#494136}
+.hung{display:block;width:min(38vw,43vh);background:#f7f3ea;box-shadow:0 0 0 6px #221f1b,0 20px 32px #28190666;padding:1.4vmin;transform:translateZ(3px)}
+.hung .frame{max-height:42svh}.hung:hover{scale:1.035}.hung img{pointer-events:none}
+.plinth{position:relative;width:min(15vw,21vh);height:17vh;display:flex;align-items:flex-end;justify-content:center;transform:translateZ(7vmin)}
+.plinth:after{content:'';position:absolute;top:100%;height:60vh;width:100%;background:linear-gradient(90deg,#655a49 0 12%,#e3d6bd 12%,#bfb29b);box-shadow:15px 16px 25px #55412355}
+.plinth span{position:absolute;top:calc(100% + 18px);z-index:1;font:11px dm;text-transform:uppercase;letter-spacing:.06em;color:#25201b}
+.treasure{width:90%;filter:drop-shadow(0 10px 7px #221a1559);transition:rotate .5s}.treasure:hover{rotate:-8deg}.treasure svg{width:100%;display:block}
+#directions{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#14171bd6;padding:2px 8px;border-radius:50px;gap:6px}
+#directions button,.roomBar>button{width:44px;height:44px;font-size:23px}
+.roomBar{margin-top:23px;text-align:center}.roomBar span{font-size:12px;color:#c8beaf}#roomList{gap:24px;margin-top:10px}#roomList button{padding:7px 0;border-bottom:1px solid transparent}#roomList button[aria-pressed=true]{color:#eec695;border-color:currentColor}
+.model{height:200px;perspective:700px;display:grid;place-items:center;cursor:grab;touch-action:none;background:#19232c;margin-top:32px}
+.model>div{width:165px;height:165px;position:relative;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(8deg)}
+.model>div>div{position:absolute;inset:0;filter:brightness(.52)}.model>div>div:last-child{filter:none}
+#postcards{background:#e7e1d6;min-height:0}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw}
+.views button{display:block;text-align:left;font:clamp(26px,3vw,58px) editor;letter-spacing:-.04em}
+.cityPic{display:block;position:relative;width:100%;aspect-ratio:1.72;overflow:hidden;background:#29221a}
+.cityPic:before{content:'';position:absolute;inset:0;background:url(cities.png) 68% top/cover no-repeat;transition:transform 1.5s}
+.cityPic.london:before{background-position:60% bottom}
+.cityPic:before{background-size:max(100%,200cqh) auto}
+.cityPic{container-type:size;height:auto}
+.cityPic:hover:before{transform:scale(1.04)}
+.views .cityPic{margin-bottom:16px}.views i{font:12px dm;letter-spacing:.1em}
+.wideCity{margin:34px 0 24px}
+.window .hung{width:min(52vw,85vh);padding:0}
+.filmStill .cityPic{aspect-ratio:.86}
+#archive{min-height:0}#archive h2{font-size:clamp(65px,8vw,130px)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.tools button{padding:14px 23px;border:1px solid #202733;border-radius:50px}.tools button:first-child{background:#14202b;color:white}
+#archive p{max-width:48ch}#storeInfo,#dbStatus,#entryStatus{display:block;font-size:13px;margin-top:18px}
+#keeps details{border-bottom:1px solid #14202b33;padding:8px 0}#keeps summary{letter-spacing:.07em;line-height:1.5}
+#keeps p{white-space:pre-wrap}#keeps *{overflow-wrap:anywhere}#keeps img{display:block;max-width:100%;max-height:55vh}
+#keeps audio,#listen{max-width:100%}#entry label{margin-top:16px;font-size:14px}#entry label:not([hidden]){display:block}#entry textarea{width:100%;background:transparent;border:1px solid #3335;font:16px dm;padding:12px;margin:8px 0}#entry input{font-size:16px;max-width:100%}
+#finale{background:#0c1015;display:grid;place-items:center;padding:0}
+#tiles,.montage{display:grid;grid-template-columns:repeat(8,1fr);width:100%;overflow:hidden}
+#tiles{position:absolute;inset:0;height:100%;grid-template-rows:repeat(6,1fr)}
+.montage{grid-template-columns:repeat(4,1fr)}.montage .frame{aspect-ratio:1}
+#tiles button{overflow:hidden;opacity:.45}#tiles button:hover{opacity:1}#tiles .frame{height:100%;aspect-ratio:auto}
+#tiles .original img,.montage .original img{object-fit:cover}
+#finale.seen #tiles button{animation:land 1s var(--delay) both}
+@keyframes land{from{scale:.45;rotate:12deg;opacity:0}}
+.finalText{position:relative;text-align:center;pointer-events:none;text-shadow:0 1px 22px #000}
+.finalText:before{content:'';position:absolute;inset:-60%;background:radial-gradient(ellipse,#07090de6 18%,transparent 70%);z-index:-1}.finalText{isolation:isolate}
+.finalText button{pointer-events:auto;margin:12px;padding:9px 0;border-bottom:1px solid}.finalText small{display:block}
+@media(max-width:760px){
+#rail{display:none}#watchFilm{font-size:13px;padding:13px 16px;gap:8px}.foot a{letter-spacing:.06em}.foot{gap:6px}
+#scene{display:flex;flex-direction:column;justify-content:center;gap:2svh;padding:8svh 6vw 15svh}
+.filmStill{width:100%;height:42svh;flex-shrink:0}.filmStill>.frame{width:min(100%,calc(40svh * var(--ratio)))}
+#scene article{width:100%}#scene h2{font-size:clamp(36px,6svh,55px);margin:12px 0}#scene p{font-size:16px;line-height:1.39;margin:0}#scene small{font-size:9px}
+#transport{position:sticky;bottom:0;margin-top:-13svh;padding:5px 6% 12px}#transport>div{gap:16px}
+.filmStill .cityPic{height:100%;aspect-ratio:auto}
+.museumTitle{display:block}.museumTitle h2{margin:15px 0}#stage{height:52svh}
+.plinth{width:23vw;height:11vh}.plinth span{font-size:9px}.hung{width:50vw}.partition{gap:8vw}.window .hung .cityPic{aspect-ratio:.78}
+.roomBar{margin:18px 3%}#roomList{font-size:13px;gap:12px}#museum{min-height:0}.views{grid-template-columns:1fr;gap:26px}.views .cityPic{aspect-ratio:1.31}
+#tiles{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(12,1fr)}.finalText h2{font-size:18vw}
+#routes,#entry,#exhibit{padding:26px}#options button,.direct{font-size:16px}#options button:after{display:none}
+.tools button{font-size:14px;padding:13px 16px}
+}
+.partition{transform-style:flat;overflow:hidden}.floor,.roof{backface-visibility:visible}
+#cinema.stopped .filmStill,#cinema.stopped article{animation:none}
+#cinema.stopped .filmStill>.frame{animation-play-state:paused}
+#museum .plinth{transform:none}
+#stage button{touch-action:pan-y}
+#stage img{pointer-events:none}
+@media(max-width:760px){#roomList{gap:10px}#museum .plinth span{font-size:8px}#museum .hung{max-width:47vw}.hung .frame{max-height:32svh}}
+#studio{pointer-events:none}
+.partition:not([inert]) button{pointer-events:auto}
+#stage .treasure svg{pointer-events:none}
+#stage .plinth:after{height:40vh}
+#museum .floor{background:repeating-linear-gradient(90deg,#3a2a1980 0 2px,transparent 2px 7%),linear-gradient(#513728,#c1a381 50%,#513728)}
+#timeline{padding:62px 6%;background:#14202b;color:#f5f1e7}
+#timeline small{opacity:.8;margin-bottom:24px}
+#timeline>div{display:flex;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+#timeline a{flex:1;min-width:124px;padding:22px 12px 16px 0;position:relative;font:italic 32px editor;scroll-snap-align:start}
+#timeline a:before{content:'';height:1px;background:#f1dbc477;position:absolute;left:0;right:0;top:6px}
+#timeline a:after{content:'';width:9px;height:9px;position:absolute;top:2px;left:0;border-radius:50%;background:#dbb783;transition:scale .25s}
+#timeline a:hover:after{scale:1.4}
+#timeline span{display:block;font:13px dm;margin-top:6px}
+#archive details[open] summary{color:#87462e}
+#entry input[type=file]{padding:12px 0}
