@@ -4,10 +4,9 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),span=(v,a,b)=>clamp((v-a)/(b-
 const smooth=t=>t*t*(3-2*t)
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),blend=(a,b,t)=>{a=rgb(a);b=rgb(b);return 'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],t)))+')'}
 const moving=()=>!quiet.matches
-const go=id=>{if(id==='cover')scrollTo({top:0});else document.getElementById(id).scrollIntoView();history.replaceState(null,'','#'+id)}
+const go=id=>{if(window.travel)return travel(id);if(id==='cover')scrollTo({top:0});else document.getElementById(id).scrollIntoView();history.replaceState(null,'','#'+id)}
 window.toCover=()=>go('cover')
 all('a[href="#cover"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toCover()}))
-addEventListener('hashchange',()=>{if(location.hash==='#cover')scrollTo({top:0})})
 
 /* One loop eases every scroll-linked scene, then sleeps */
 const scenesOn=[]

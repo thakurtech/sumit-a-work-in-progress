@@ -45,7 +45,7 @@ function room(d){
  $('#roomList').innerHTML=rooms.map((r,i)=>'<button onclick="room('+(i-roomNo)+')" aria-pressed="'+(i===roomNo)+'">'+r[0]+'</button>').join('')
  const strip=$('#roomList');strip.scrollLeft=strip.children[roomNo].offsetLeft-strip.offsetLeft-strip.clientWidth/2+45
  studio.style.transition='none';placeCamera();studio.getBoundingClientRect();studio.style.transition=''
- if(!quiet.matches)studio.animate([{opacity:.1},{opacity:1}],{duration:650})
+ if(!quiet.matches&&!document.startViewTransition)studio.animate([{opacity:.1},{opacity:1}],{duration:650})
 }
 function inspectObject(n){
  const [name,title,copy,action,target]=exhibits[n]
