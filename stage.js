@@ -77,7 +77,7 @@ const stops=[
 ['College','Always room for one more person in the frame.','friends','All of us','#2b2320',[[12,-38,4,28,-60,18],[13,40,-20,30,-200,-16],[0,36,17,30,-60,-12]]],
 ['2024','Engineering classes. Then the night shift.','now','After hours','#0b111b',[[16,-34,10,28,-40,16],[17,-17,-27,20,-330,8],[1,33,-6,40,-120,-16]]],
 ['2026','On the other side of the call.','evidence','Evidence room','#2a1720',[[15,34,-4,32,-50,-16],[18,-34,9,34,-140,14]]],
-['2032','Two coffees by the window. Imagined, for now.','postcards','Two cities','#46272b',[['sg',-34,-16,48,-120,14],['uk',33,17,46,-60,-14]]],
+['2032','Two coffees by the window. Imagined, for now.','suite','Two cities','#46272b',[['sg',-34,-16,48,-120,14],['uk',33,17,46,-60,-14]]],
 ['Today','Hey, Sumit.','end','My letter','#141a24',[[5,-32,3,32,-50,14],[4,33,-4,30,-140,-14]]]]
 const flight=$('#flight'),links=all('.stops a'),parts=[];let stopNow=-1,starsAt=0
 stops.forEach(([label,,,,,pics],i)=>{
@@ -104,7 +104,7 @@ function fly(p){
  $('#timeline').style.background=blend(stops[l][4],stops[Math.min(l+1,6)][4],t)
  links.forEach((a,i)=>a.style.setProperty('--fill',clamp(at-i+(i===6?1:0))))
  if(near!==stopNow){stopNow=near;const s=stops[near];links.forEach((a,i)=>a.setAttribute('aria-current',i===near))
- const box=$('#stopText');box.innerHTML='<p>'+s[1]+'</p><button>'+s[3]+' ↗</button>';box.lastChild.onclick=()=>go(s[2])
+ const box=$('#stopText');box.innerHTML='<p>'+s[1]+'</p><button>'+s[3]+' ↗</button>';box.lastChild.onclick=()=>{if(s[2]==='suite')visit(3);go(s[2])}
  box.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:600,easing:'cubic-bezier(.2,.75,.15,1)'})}
  const w=innerWidth,h=innerHeight,speed=clamp(cam-starsAt,-260,260);starsAt=cam
  ink.clearRect(0,0,w,h);ink.lineCap='round'
@@ -223,14 +223,14 @@ function search(){
 }
 function choose(i){pickAt=hits.length?(i+hits.length)%hits.length:0;all('#found [role=option]').forEach((o,j)=>o.setAttribute('aria-selected',j===pickAt));const o=$('#hit'+pickAt);field.setAttribute('aria-activedescendant',o?o.id:'');o?.scrollIntoView({block:'nearest',behavior:'instant'})}
 function take(i){const h=hits[i];if(h){finder.close();h[2]()}}
-window.openFinder=()=>{if($('dialog[open]'))return;field.value='';finder.showModal();search();field.focus();storeNotes('read').then(n=>saved=n).catch(()=>{})}
+window.openFinder=(q='')=>{if($('dialog[open]'))return;field.value=q;finder.showModal();search();field.focus();storeNotes('read').then(n=>saved=n).catch(()=>{})}
 field.oninput=search
 field.onkeydown=e=>{const k={ArrowDown:()=>choose(pickAt+1),ArrowUp:()=>choose(pickAt-1),Enter:()=>take(pickAt)}[e.key];if(k){e.preventDefault();k()}}
 list.onclick=e=>{const o=e.target.closest('[role=option]');if(o)take(+o.dataset.i)}
 addEventListener('keydown',e=>{const typing=e.target.matches?.('input,textarea,select');if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing)){e.preventDefault();openFinder()}})
 $('#find').title='Search ( / or Ctrl K )'
 
-window.stStage={scene,clamp,span,mix,smooth,moving,wake}
+window.stStage={say,burst,scene,clamp,span,mix,smooth,moving,wake}
 function mode(){root.classList.toggle('motion',moving())
  if(!moving())for(const el of [folio,cover,first,last,$('#veil'),...edges,...all('.leaf')])for(const k of ['transform','opacity','zIndex'])el.style[k]=''
  redraw()}

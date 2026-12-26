@@ -3,7 +3,6 @@ const names=['Under the lights','A little out of focus','The pink album','Mumma�
 const ratios=[4/3,4/3,1536/691,.75,2/3,.75,1456/1536,691/388,1,691/1050,1536/1174,.75,1157/1536,1505/1536,16/9,.75,.75,.75,2/3]
 const walls=[[10,11],[2,3],[6,14],[12,13],[0,1],[7,15],[16,17],[8,5],[18],[9,4]]
 const order=walls.flat()
-const labels=['Through the years','The family album','School days','Friends','Under the lights','The watch collection','Two takes','The suit and tie','Different days','Then and now']
 function photo(n){return '<span data-photo="'+n+'" class="frame '+([3,7,8,9].includes(n)?'':'original')+'" style="--ratio:'+ratios[n]+';--pos:'+(n===0?'65%':'50%')+'"><img alt="'+names[n]+'" src="'+n+'.webp" loading="lazy" decoding="async"></span>'}
 for(const el of all('[data-fill]'))el.innerHTML=photo(+el.dataset.fill);$('#student').innerHTML=photo(6);$('#family').innerHTML=photo(3);$('#meeting').innerHTML=photo(4)
 let index=0
@@ -16,8 +15,8 @@ document.onkeydown=e=>{if($('#viewer').open&&['ArrowLeft','ArrowRight'].includes
 function showLetter(){$('#letter').showModal();$('#letter').scrollTop=0}
 all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.onclick=e=>{if(e.target===d&& !d.matches(':hover'))d.close()}})
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen')}),{threshold:.08})
-all('section').forEach((s,i)=>{let a='<a href="#'+s.id+'" aria-label="'+s.dataset.title+'">';$('#menu nav').insertAdjacentHTML('beforeend',a+'<small>0'+i+'</small>'+s.dataset.title+'</a>');$('#rail').insertAdjacentHTML('beforeend',a+'</a>');obs.observe(s)})
-$('#menu nav').onclick=()=>$('#menu').close()
+let part='';all('section').forEach((s,i)=>{let a='<a href="#'+s.id+'" aria-label="'+s.dataset.title+'">';if(s.dataset.part!==part){part=s.dataset.part;$('#menu nav').insertAdjacentHTML('beforeend','<div><h3>'+part+'</h3></div>')}$('#menu nav').lastChild.insertAdjacentHTML('beforeend',a+s.dataset.title+'</a>');$('#rail').insertAdjacentHTML('beforeend',a+'</a>');obs.observe(s)})
+$('#menu nav').onclick=e=>{if(e.target.closest('a'))$('#menu').close()}
 function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,10000)
 for(let i=0;i<85;i++){let h=40+Math.sin(i*39)**2*126;$('#blocks').insertAdjacentHTML('beforeend','<rect x="'+i*15+'" y="'+(460-h)+'" width="24" height="'+h+'" fill="'+(i%3?'#263349':'url(#glass)')+'"/>')}
 for(let i=0;i<95;i++)$('#water').insertAdjacentHTML('beforeend','<rect x="'+(i*137%1180)+'" y="'+(466+i*47%130)+'" width="'+(20+i%46)+'" height="2" fill="#ffd792" opacity="'+(i%4*.11)+'"/>')
@@ -30,24 +29,6 @@ let moments=[
 moments.forEach(([t],i)=>$('.times').insertAdjacentHTML('beforeend','<button onclick="stopDay();day('+i+')">'+t+'</button>'))
 function day(i){let [t,msg,a,b,y]=moments[i];$('#moment').textContent=msg;$('#topsky').setAttribute('stop-color',a);$('#horizon').setAttribute('stop-color',b);$('#sun').style.transform='translateY('+y+'px)';all('.times button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))}
 day(0)
-let side=0
-walls.forEach((items,i)=>{
- const w=document.createElement('div');w.className='wall';w.style.transform='rotateY('+i*36+'deg) translateZ(-153.884vw)'
- w.innerHTML=items.map(n=>'<button data-n="'+n+'" onclick="openPic('+n+')">'+photo(n)+'</button>').join('')
- $('.world').append(w)
-})
-function rotateRoom(d){
- side+=d
- const active=((side%10)+10)%10
- $('.world').style.transform='translateZ(153.884vw) rotateY('+(-side*36)+'deg)'
- all('.wall').forEach((el,i)=>el.inert=i!==active)
- $('#wallName').textContent=String(active+1).padStart(2,'0')+' / 10   —   '+labels[active]
-}
-rotateRoom(0)
-let dragX
-$('.gallery').onpointerdown=e=>{dragX=e.clientX}
-$('.gallery').onpointerup=e=>{if(dragX==null||$("#roll").classList.contains("grid"))return;const delta=e.clientX-dragX;dragX=null;if(Math.abs(delta)>38){rotateRoom(delta<0?1:-1);const stop=e=>e.stopPropagation();$('.gallery').addEventListener('click',stop,true);setTimeout(()=>$('.gallery').removeEventListener('click',stop,true),250)}}
-$('.gallery').onpointercancel=()=>dragX=null
 let current=0,busy=false
 const ages=[3,6,5,4],titles=['Mumma’s favourite child','School days','24 December 2026','The handshake I imagine']
 function flip(){
@@ -82,14 +63,6 @@ let take=16
 function swapTake(){take=take===16?17:16;$('#mirror').innerHTML=photo(take);$('#mirror').onclick=()=>openPic(take);$('#takes').textContent=take===17?'First take ↶':'Next take →'}
 function resetGrade(){$('#big').classList.remove('raw');$('#grade').textContent='Show original'}
 function toggleGrade(){let raw=$('#big').classList.toggle('raw');$('#grade').textContent=raw?'Show enhanced':'Show original'}
-function toggleGrid(){
-const grid=$('#roll').classList.toggle('grid')
-$('#gridBtn').textContent=grid?'3D view':'All 19'
-all('.wall').forEach((w,i)=>w.inert=!grid&&i!==((side%10+10)%10))
-$('#wallName').textContent=grid?'All photographs':''
-if(!grid)rotateRoom(0)
-$('.gallery').scrollTop=0
-}
 const quiet=matchMedia('(prefers-reduced-motion: reduce)')
 all('h2').forEach(el=>{
  let i=0

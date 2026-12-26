@@ -87,8 +87,3 @@ function track(){
 }
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(track)}},{passive:true})
 addEventListener('resize',track);track()
-$('.gallery').addEventListener('keydown',e=>{
- if($('#roll').classList.contains('grid')||!['ArrowLeft','ArrowRight'].includes(e.key))return
- e.preventDefault();rotateRoom(e.key==='ArrowLeft'?-1:1)
- $('.wall:not([inert]) button').focus({preventScroll:true})
-})
